@@ -662,6 +662,77 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Speed & Cost Advantage Section */}
+      <section
+        id="speed-advantage"
+        data-animate
+        className={`relative px-6 py-20 transition-all duration-1000 ${isVisible("speed-advantage") ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent/40 via-background to-accent/20 border border-border/40 p-8 md:p-14">
+            <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative grid lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+                  SPEED & SAVINGS
+                </Badge>
+                <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight">
+                  We Reduce the Timeline and Cost by{" "}
+                  <span className="text-gradient-primary">40–50%</span>.
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                  We use the latest AI-powered tools to boost productivity, ship projects faster,
+                  and pass the savings on to you — without compromising quality.
+                </p>
+                <div className="grid grid-cols-2 gap-4 max-w-md">
+                  <div className="bg-card/80 backdrop-blur border border-border/40 rounded-2xl p-4">
+                    <div className="text-3xl font-black text-gradient-primary">2x</div>
+                    <div className="text-xs text-muted-foreground mt-1">Faster delivery</div>
+                  </div>
+                  <div className="bg-card/80 backdrop-blur border border-border/40 rounded-2xl p-4">
+                    <div className="text-3xl font-black text-gradient-primary">~45%</div>
+                    <div className="text-xs text-muted-foreground mt-1">Lower cost</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-4 text-center lg:text-left">
+                  Powered by industry-leading AI tools
+                </p>
+                <div className="grid grid-cols-3 gap-4">
+                  {[
+                    { name: "Cursor", logo: "https://cdn.simpleicons.org/cursor" },
+                    { name: "Claude Code", logo: "https://cdn.simpleicons.org/claude" },
+                    { name: "ChatGPT", logo: "https://cdn.simpleicons.org/openai" },
+                    { name: "Lovable", logo: "https://cdn.simpleicons.org/lovable" },
+                    { name: "GitHub Copilot", logo: "https://cdn.simpleicons.org/githubcopilot" },
+                    { name: "v0", logo: "https://cdn.simpleicons.org/vercel" },
+                  ].map((tool) => (
+                    <div
+                      key={tool.name}
+                      className="group bg-card/90 backdrop-blur border border-border/40 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 hover-glow transition-all"
+                    >
+                      <img
+                        src={tool.logo}
+                        alt={`${tool.name} logo`}
+                        loading="lazy"
+                        className="h-8 w-8 object-contain group-hover:scale-110 transition-transform"
+                      />
+                      <span className="text-xs font-medium text-foreground/80 text-center">
+                        {tool.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Case Studies Section - Improved Portfolio */}
       <section
         id="case-studies"
