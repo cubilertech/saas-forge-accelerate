@@ -616,8 +616,11 @@ const Index = () => {
           ></div>
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-6xl mx-auto">
           <div className="text-center mb-16">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              HOW WE WORK
+            </Badge>
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
               Launch-Ready Process <span className="text-primary">Powered by AI</span>
             </h2>
@@ -627,28 +630,33 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="space-y-8">
-            {processSteps.map((step, index) => (
-              <div key={step.number} className="flex items-start gap-6 group">
-                {/* Number Circle */}
-                <div className="flex-shrink-0 w-16 h-16 bg-primary/10 border-2 border-primary/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-2xl font-bold text-primary">{step.number}</span>
-                </div>
+          <div className="grid md:grid-cols-3 gap-6 relative">
+            {/* Connecting line behind cards (desktop) */}
+            <div className="hidden md:block absolute top-12 left-[16.6%] right-[16.6%] h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-                {/* Content */}
-                <div className="flex-1 pt-2">
-                  <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+            {processSteps.map((step) => (
+              <Card
+                key={step.number}
+                className="relative bg-gradient-card hover-glow border border-border/10 group overflow-hidden"
+              >
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                      {step.icon}
+                    </div>
+                    <span className="text-3xl font-black text-primary/15 group-hover:text-primary/30 transition-colors">
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-lg text-muted-foreground mb-3 leading-relaxed">{step.description}</p>
-                  <p className="text-sm text-muted-foreground/80 leading-relaxed">{step.details}</p>
-                </div>
-
-                {/* Connecting Line */}
-                {index < processSteps.length - 1 && (
-                  <div className="absolute left-8 mt-20 w-0.5 h-12 bg-gradient-to-b from-primary/30 to-transparent"></div>
-                )}
-              </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                  <p className="text-xs text-muted-foreground/80 leading-relaxed pt-1 border-t border-border/30">
+                    {step.details}
+                  </p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
