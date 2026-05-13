@@ -31,6 +31,14 @@ import {
   Brain,
   Mail,
   Calendar,
+  Star,
+  Clock,
+  BarChart3,
+  Smartphone,
+  Code2,
+  Settings,
+  Target,
+  Palette,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import ProjectsMarquee from "@/components/ProjectsMarquee";
