@@ -31,6 +31,13 @@ import {
   Brain,
   Mail,
   Calendar,
+  Star,
+  Clock,
+  BarChart3,
+  Smartphone,
+  Code2,
+  Settings,
+  Palette,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import ProjectsMarquee from "@/components/ProjectsMarquee";
@@ -201,26 +208,28 @@ const Index = () => {
 
   const processSteps = [
     {
-      number: 1,
+      number: "01",
       title: "Define the Blueprint",
       description: "Get strategic clarity on user, problem, and scope.",
       details:
         "We start by becoming experts in your business. We dive deep into your goals, your users, and your metrics for success.",
+      icon: <Target className="h-6 w-6" />,
     },
-
     {
-      number: 2,
+      number: "02",
       title: "The Build Sprint",
       description: "Build with senior-led teams using the right AI boosts.",
       details:
         "You get constant visibility with regular check-ins and direct access to a project manager. Working software every two weeks.",
+      icon: <Code2 className="h-6 w-6" />,
     },
     {
-      number: 3,
+      number: "03",
       title: "Launch & Learn",
       description: "Deliver, measure, iterate with feedback loop built in.",
       details:
         "Rigorous testing ensures your platform is reliable, bug-free, and ready for your first users. We handle the deployment.",
+      icon: <Rocket className="h-6 w-6" />,
     },
   ];
 
@@ -411,6 +420,22 @@ const Index = () => {
                   </span>
                 </Button>
               </div>
+
+              {/* Hero Stats Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 pt-10 max-w-3xl mx-auto">
+                {[
+                  { value: "50+", label: "Products Shipped", icon: <Rocket className="h-5 w-5" /> },
+                  { value: "4.9★", label: "Client Rating", icon: <Star className="h-5 w-5" /> },
+                  { value: "4 Wks", label: "Avg. to Launch", icon: <Clock className="h-5 w-5" /> },
+                  { value: "99%", label: "Project Success", icon: <BarChart3 className="h-5 w-5" /> },
+                ].map((stat, i) => (
+                  <div key={i} className="text-center p-3 rounded-xl bg-card/60 backdrop-blur-sm border border-border/30 hover-glow">
+                    <div className="flex items-center justify-center text-primary mb-1">{stat.icon}</div>
+                    <div className="text-xl font-bold text-foreground">{stat.value}</div>
+                    <div className="text-xs text-muted-foreground">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -426,6 +451,9 @@ const Index = () => {
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              WHAT WE BUILD
+            </Badge>
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
               Engineered for <span className="text-primary">Impact.</span>
             </h2>
@@ -588,8 +616,11 @@ const Index = () => {
           ></div>
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-6xl mx-auto">
           <div className="text-center mb-16">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              HOW WE WORK
+            </Badge>
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
               Launch-Ready Process <span className="text-primary">Powered by AI</span>
             </h2>
@@ -599,28 +630,33 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="space-y-8">
-            {processSteps.map((step, index) => (
-              <div key={step.number} className="flex items-start gap-6 group">
-                {/* Number Circle */}
-                <div className="flex-shrink-0 w-16 h-16 bg-primary/10 border-2 border-primary/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-2xl font-bold text-primary">{step.number}</span>
-                </div>
+          <div className="grid md:grid-cols-3 gap-6 relative">
+            {/* Connecting line behind cards (desktop) */}
+            <div className="hidden md:block absolute top-12 left-[16.6%] right-[16.6%] h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-                {/* Content */}
-                <div className="flex-1 pt-2">
-                  <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+            {processSteps.map((step) => (
+              <Card
+                key={step.number}
+                className="relative bg-gradient-card hover-glow border border-border/10 group overflow-hidden"
+              >
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                      {step.icon}
+                    </div>
+                    <span className="text-3xl font-black text-primary/15 group-hover:text-primary/30 transition-colors">
+                      {step.number}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-lg text-muted-foreground mb-3 leading-relaxed">{step.description}</p>
-                  <p className="text-sm text-muted-foreground/80 leading-relaxed">{step.details}</p>
-                </div>
-
-                {/* Connecting Line */}
-                {index < processSteps.length - 1 && (
-                  <div className="absolute left-8 mt-20 w-0.5 h-12 bg-gradient-to-b from-primary/30 to-transparent"></div>
-                )}
-              </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                  <p className="text-xs text-muted-foreground/80 leading-relaxed pt-1 border-t border-border/30">
+                    {step.details}
+                  </p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
@@ -634,7 +670,10 @@ const Index = () => {
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              CASE STUDIES
+            </Badge>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">
               Our Success <span className="text-primary">Stories</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -728,6 +767,9 @@ const Index = () => {
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              TESTIMONIALS
+            </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Trusted by <span className="text-primary">Our Clients</span>
             </h2>
