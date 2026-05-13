@@ -767,6 +767,9 @@ const Index = () => {
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              TESTIMONIALS
+            </Badge>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Trusted by <span className="text-primary">Our Clients</span>
             </h2>
