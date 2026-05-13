@@ -449,6 +449,9 @@ const Index = () => {
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
+            <Badge variant="secondary" className="text-primary border-primary/20 bg-accent px-3 py-1 text-xs font-medium mb-4">
+              WHAT WE BUILD
+            </Badge>
             <h2 className="text-3xl md:text-5xl font-bold mb-6">
               Engineered for <span className="text-primary">Impact.</span>
             </h2>
