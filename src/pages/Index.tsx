@@ -418,6 +418,22 @@ const Index = () => {
                   </span>
                 </Button>
               </div>
+
+              {/* Hero Stats Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 pt-10 max-w-3xl mx-auto">
+                {[
+                  { value: "50+", label: "Products Shipped", icon: <Rocket className="h-5 w-5" /> },
+                  { value: "4.9★", label: "Client Rating", icon: <Star className="h-5 w-5" /> },
+                  { value: "4 Wks", label: "Avg. to Launch", icon: <Clock className="h-5 w-5" /> },
+                  { value: "99%", label: "Project Success", icon: <BarChart3 className="h-5 w-5" /> },
+                ].map((stat, i) => (
+                  <div key={i} className="text-center p-3 rounded-xl bg-card/60 backdrop-blur-sm border border-border/30 hover-glow">
+                    <div className="flex items-center justify-center text-primary mb-1">{stat.icon}</div>
+                    <div className="text-xl font-bold text-foreground">{stat.value}</div>
+                    <div className="text-xs text-muted-foreground">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
