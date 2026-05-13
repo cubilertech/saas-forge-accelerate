@@ -37,7 +37,6 @@ import {
   Smartphone,
   Code2,
   Settings,
-  Target,
   Palette,
 } from "lucide-react";
 import { useEffect, useState } from "react";
